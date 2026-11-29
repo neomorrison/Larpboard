@@ -64,8 +64,8 @@
 .mlv-grid { position: absolute; left: 16px; right: 13px; top: 512px; display: grid; grid-template-columns: 1fr 1fr; gap: 9px 8px; z-index: 2; }
 .mlv-card { background: #fff; border-radius: 13px; border: 1px solid #e6e6e6; box-shadow: 0 1px 2px rgba(0,0,0,.03); }
 .mlv-metric { height: 75px; padding: 14px 15px 0; }
-.mlv-ct { font-size: 16.5px; font-weight: 650; letter-spacing: -0.3px; line-height: 20px; color: #1a1a1a; text-decoration: underline dotted #8a8a8a; text-decoration-thickness: 1.5px; text-underline-offset: 3.5px; width: max-content; }
-.mlv-val { font-size: 16px; font-weight: 650; margin-top: 5px; letter-spacing: -0.2px; font-variant-numeric: tabular-nums; }
+.mlv-ct { font-size: 16.5px; font-weight: 600; letter-spacing: -0.3px; line-height: 20px; color: #1a1a1a; text-decoration: underline dotted #8a8a8a; text-decoration-thickness: 1.5px; text-underline-offset: 3.5px; width: max-content; }
+.mlv-val { font-size: 16px; font-weight: 600; margin-top: 5px; letter-spacing: -0.2px; font-variant-numeric: tabular-nums; }
 .mlv-behavior { position: absolute; left: 16px; right: 13px; top: 680px; height: 220px; padding: 17px 15px 0; z-index: 2; }
 .mlv-bcols { display: grid; grid-template-columns: 123px 122px 1fr; margin-top: 9px; }
 .mlv-bcols > div { position: relative; height: 120px; padding-left: 11px; }

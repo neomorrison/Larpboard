@@ -4,6 +4,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { money, parseDate, rng, toNum } from '../../lib/data';
 import { proxied, useWallpaper } from '../../lib/wallpapers';
+import { useSFPro } from '../../lib/sfFont';
 import type { Cfg } from '../types';
 import { ShopifyBag } from './common';
 import { IOSStatusBar, iosLockDate } from './ios';
@@ -101,6 +102,7 @@ function Glass({ blur, x, y, dark, children, className = '', style }: { blur?: s
 }
 
 export function LockScreen({ c }: { c: Cfg }) {
+  useSFPro();
   const wp = useWallpaper(c.wallpaper, c.wallpaperImage, LOCK_W, LOCK_H);
   const dark = c.appearance !== 'light';
   const grouped = !!c.stackMore;

@@ -5,7 +5,7 @@
 
 .lk-lock { position: absolute; left: 0; right: 0; top: 60px; display: flex; justify-content: center; z-index: 2; }
 .lk-date { position: absolute; left: 0; right: 0; top: 82px; line-height: 26px; text-align: center; font-size: 21px; font-weight: 600; letter-spacing: -0.2px; color: rgba(255,255,255,.92); text-shadow: 0 1px 6px rgba(0,0,0,.12); z-index: 2; }
-.lk-clock { position: absolute; left: 0; right: 0; top: 100px; text-align: center; font-family: -apple-system, 'SF Pro Display', 'Inter Variable', Inter, system-ui, sans-serif; font-size: 100px; line-height: 1; font-weight: 600; letter-spacing: -2px; color: rgba(236,240,255,.52); transform: scaleY(1.32); transform-origin: 50% 0; text-shadow: 0 0 1px rgba(255,255,255,.55), 0 1px 0 rgba(255,255,255,.25), 0 8px 30px rgba(0,0,0,.10); z-index: 2; font-feature-settings: 'tnum' 1; }
+.lk-clock { position: absolute; left: 0; right: 0; top: 100px; text-align: center; font-family: -apple-system, 'SF Pro Display', 'Inter Variable', Inter, system-ui, sans-serif; font-size: 108.5px; line-height: 1; font-weight: 600; letter-spacing: -2px; color: rgba(236,240,255,.52); transform: scaleY(1.19); transform-origin: 50% 0; text-shadow: 0 0 1px rgba(255,255,255,.55), 0 1px 0 rgba(255,255,255,.25), 0 8px 30px rgba(0,0,0,.10); z-index: 2; font-feature-settings: 'tnum' 1; }
 .lk-clock::after { content: attr(data-t); position: absolute; inset: 0; background: linear-gradient(172deg, rgba(255,255,255,.95) 0%, rgba(255,255,255,.15) 42%, rgba(255,255,255,0) 60%, rgba(255,255,255,.45) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; }
 .lk-clock.solid { color: #fff; }
 .lk-clock.solid::after { display: none; }

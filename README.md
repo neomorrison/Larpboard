@@ -130,6 +130,7 @@ Larpboard is an independent project. It is not affiliated with, endorsed by or s
 
 - iOS 26 wallpapers are Apple's. They are not stored in this repo: the app loads them at runtime from [iClarified](https://www.iclarified.com/97554/download-the-official-ios-26-wallpaper-for-iphone) through the [wsrv.nl](https://wsrv.nl) image proxy.
 - Shopify icon by [Icons8](https://icons8.com), loaded the same way.
+- The iOS screens use Apple's San Francisco font, loaded at runtime from a public [jsDelivr mirror](https://github.com/sahibjotsaggu/San-Francisco-Pro-Fonts) and only on those screens. Apple's font license covers mock-ups of Apple-platform interfaces; it is not bundled here.
 - Land data from [Natural Earth](https://www.naturalearthdata.com/) via [world-atlas](https://github.com/topojson/world-atlas), hexagons from [H3](https://h3geo.org/).
 
 ## License

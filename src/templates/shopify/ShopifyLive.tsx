@@ -8,6 +8,7 @@ import type { Cfg } from '../types';
 import { AdminFrame, SidekickBar, adminSize } from './admin';
 import { Phone } from './mobileParts';
 import { IOSStatusBar } from './ios';
+import { useSFPro } from '../../lib/sfFont';
 import './mobile.css';
 import './live.css';
 
@@ -215,6 +216,7 @@ function MCard({ label, value }: { label: string; value: string }) {
 }
 
 function Mobile({ c }: { c: Cfg }) {
+  useSFPro();
   const { sim, snap } = useLive(c);
   const sales = toNum(c.totalSales) + snap.sales;
   const sessions = toNum(c.sessions) + snap.sessions;
