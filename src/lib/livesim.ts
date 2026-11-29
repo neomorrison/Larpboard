@@ -71,7 +71,7 @@ export class LiveSim {
     const recent = Math.max(1, Math.round(this.cfg.ordersPerHour / 6));
     for (let i = 0; i < recent; i++) {
       const c = this.pickCity();
-      this.pops.push({ lat: c.lat, lon: c.lon, t0: -this.r() * 6, kind: 'order' });
+      this.pops.push({ lat: c.lat, lon: c.lon, t0: -this.r() * 10, kind: 'order' });
       this.purchasedTimes.push(-this.r() * 600);
     }
   }
@@ -153,7 +153,7 @@ export class LiveSim {
     }
     this.orderDebt = Math.max(this.orderDebt, -1);
     this.balanceStates(Math.min(1, dt / 8));
-    this.pops = this.pops.filter((p) => this.clock - p.t0 < 4);
+    this.pops = this.pops.filter((p) => this.clock - p.t0 < (p.kind === 'order' ? 13 : 4));
     this.purchasedTimes = this.purchasedTimes.filter((t) => this.clock - t < 600);
   }
 
