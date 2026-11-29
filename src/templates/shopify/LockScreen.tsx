@@ -3,7 +3,7 @@
 // so it survives PNG export (backdrop-filter does not). Mouse wheel / trackpad scrolls the list.
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { lockDate, money, parseDate, rng, toNum } from '../../lib/data';
-import { useWallpaper } from '../../lib/wallpapers';
+import { proxied, useWallpaper } from '../../lib/wallpapers';
 import type { Cfg } from '../types';
 import { ShopifyBag } from './common';
 import './lock.css';
@@ -83,7 +83,15 @@ function CameraGlyph() {
   );
 }
 
+const SHOPIFY_ICON = 'https://img.icons8.com/color/1200/shopify.jpg';
+
 function AppIcon({ style }: { style: string }) {
+  if (style === 'logo' || !style)
+    return (
+      <div className="lk-appicon">
+        <img src={proxied(SHOPIFY_ICON, 152)} crossOrigin="anonymous" alt="" />
+      </div>
+    );
   const green = style === 'green';
   return (
     <div className={'lk-appicon' + (green ? ' green' : '')}>

@@ -235,7 +235,9 @@ function migrate(configs: Record<string, Cfg>): Record<string, Cfg> {
   if (live && live.focusLon === -60) out['shopify-live'] = { ...live, focusLon: -90 };
   const mob = out['shopify-mobile'];
   if (mob && !('appearance' in mob)) {
-    out['shopify-mobile'] = { ...mob, wallpaper: mob.wallpaper === 'graphite' ? 'graphite' : 'liquid', stackMore: 0 };
+    out['shopify-mobile'] = { ...mob, wallpaper: 'sky-dark', stackMore: 0 };
   }
+  const m2 = out['shopify-mobile'];
+  if (m2 && m2.wallpaper === 'liquid' && m2.iconStyle === 'white') out['shopify-mobile'] = { ...m2, wallpaper: 'sky-dark', iconStyle: 'logo' };
   return out;
 }

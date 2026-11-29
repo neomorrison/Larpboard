@@ -1,7 +1,25 @@
-// Lock screen wallpapers, painted on a canvas so the glass layers can sample a blurred copy.
-// Original designs in the spirit of iOS 26 defaults (Apple's own artwork is not bundled);
-// upload the real one from your phone with the custom wallpaper field.
+// Lock screen wallpapers. The iOS 26 defaults are Apple's images, loaded at runtime from a public
+// mirror through the wsrv.nl image proxy (which adds CORS headers so the canvas can blur them and
+// the PNG export can read them). Nothing of Apple's is bundled in this repo. The painted ones are
+// Larpboard originals that work offline.
 import { useEffect, useState } from 'react';
+
+/** Proxy a public image through wsrv.nl: adds CORS and resizes on the fly. */
+export const proxied = (url: string, w?: number, h?: number) =>
+  `https://wsrv.nl/?url=${encodeURIComponent(url.replace(/^https?:\/\//, ''))}${w ? `&w=${w}` : ''}${h ? `&h=${h}&fit=cover` : ''}&output=jpg&q=92`;
+
+const ICL = (id: number) => `https://www.iclarified.com/images/news/97554/${id}/${id}.jpg`;
+/** Official iOS 26 Lock Screen wallpapers (source: iclarified.com/97554). */
+export const IOS_WALLPAPERS: Record<string, { label: string; url: string }> = {
+  'sky-dark': { label: 'iOS 26 Sky (dark)', url: ICL(465555) },
+  'sky-light': { label: 'iOS 26 Sky (light)', url: ICL(465552) },
+  'shadow-dark': { label: 'iOS 26 Shadow (dark)', url: ICL(466594) },
+  'shadow-light': { label: 'iOS 26 Shadow (light)', url: ICL(466592) },
+  'halo-dark': { label: 'iOS 26 Halo (dark)', url: ICL(466604) },
+  'halo-light': { label: 'iOS 26 Halo (light)', url: ICL(466603) },
+  'dusk-dark': { label: 'iOS 26 Dusk (dark)', url: ICL(466610) },
+  'dusk-light': { label: 'iOS 26 Dusk (light)', url: ICL(466609) },
+};
 
 type Blob = [x: number, y: number, r: number, color: string, alpha: number];
 interface Spec { label: string; base: [number, string][]; blobs: Blob[]; bands?: [y: number, h: number, color: string, alpha: number, tilt: number][] }
@@ -42,7 +60,8 @@ export const WALLPAPER_SPECS: Record<string, Spec> = {
 };
 
 export const WALLPAPER_OPTIONS = [
-  ...Object.entries(WALLPAPER_SPECS).map(([value, s]) => ({ value, label: s.label })),
+  ...Object.entries(IOS_WALLPAPERS).map(([value, s]) => ({ value, label: s.label })),
+  ...Object.entries(WALLPAPER_SPECS).map(([value, s]) => ({ value, label: `Larpboard ${s.label}` })),
   { value: 'custom', label: 'Custom (upload below)' },
 ];
 
@@ -112,6 +131,7 @@ function blurred(src: CanvasImageSource, W: number, H: number) {
 function coverImage(url: string, W: number, H: number): Promise<HTMLCanvasElement> {
   return new Promise((resolve, reject) => {
     const img = new Image();
+    img.crossOrigin = 'anonymous';
     img.onload = () => {
       const cv = document.createElement('canvas');
       cv.width = W;
@@ -131,7 +151,7 @@ const cache = new Map<string, Wallpaper>();
 
 /** Sharp + pre-blurred wallpaper data URLs at 2x the screen size. */
 export function useWallpaper(key: string, custom: string, w: number, h: number): Wallpaper | null {
-  const id = key === 'custom' && custom ? `custom:${custom.length}:${custom.slice(-64)}` : key in WALLPAPER_SPECS ? key : 'liquid';
+  const id = key === 'custom' && custom ? `custom:${custom.length}:${custom.slice(-64)}` : key in IOS_WALLPAPERS || key in WALLPAPER_SPECS ? key : 'sky-dark';
   const [wp, setWp] = useState<Wallpaper | null>(() => cache.get(`${id}@${w}x${h}`) ?? null);
   useEffect(() => {
     const ck = `${id}@${w}x${h}`;
@@ -143,7 +163,11 @@ export function useWallpaper(key: string, custom: string, w: number, h: number):
     let alive = true;
     const W = w * 2, H = h * 2;
     const make = async () => {
-      const cv = id.startsWith('custom:') ? await coverImage(custom, W, H) : paint(WALLPAPER_SPECS[id], W, H);
+      const cv = id.startsWith('custom:')
+        ? await coverImage(custom, W, H)
+        : id in IOS_WALLPAPERS
+          ? await coverImage(proxied(IOS_WALLPAPERS[id].url, W, H), W, H)
+          : paint(WALLPAPER_SPECS[id], W, H);
       const out = { sharp: cv.toDataURL('image/jpeg', 0.92), blur: blurred(cv, W, H) };
       cache.set(ck, out);
       if (alive) setWp(out);

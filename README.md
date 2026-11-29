@@ -43,7 +43,7 @@ Good for landing pages, pitch decks, course and tutorial material, UI demos, des
 | Template | What you get | Try it |
 | --- | --- | --- |
 | Store admin | Analytics overview (metric cards, sales over time, breakdown, channels, products, funnel, devices, locations) and the new Home (metric strip, dotted globe, prompt, task pills, cards) | [Open](https://neomorrison.github.io/Larpboard/?t=shopify-desktop) |
-| Store mobile | Phone app home, and an iOS 26 lock screen with Liquid Glass order notifications you can scroll with the mouse wheel, six wallpapers or your own, optional device frame | [Open](https://neomorrison.github.io/Larpboard/?t=shopify-mobile) |
+| Store mobile | Phone app home, and an iOS 26 lock screen with Liquid Glass order notifications you can scroll with the mouse wheel, the official iOS 26 wallpapers or your own, optional device frame | [Open](https://neomorrison.github.io/Larpboard/?t=shopify-mobile) |
 | Live view | Desktop and mobile. 3D hexagon globe, visitors, order arcs, store pin, live counters | [Open](https://neomorrison.github.io/Larpboard/?t=shopify-live) |
 | Meta-style ads manager | Campaigns, ad sets or ads with delivery status, budgets, results, reach, ROAS and totals | [Open](https://neomorrison.github.io/Larpboard/?t=meta-ads) |
 | TikTok-style ads manager | Overview cards, dual-axis chart and campaign table | [Open](https://neomorrison.github.io/Larpboard/?t=tiktok-ads) |
@@ -125,6 +125,12 @@ If Larpboard saved you an afternoon, a ⭐ helps other people find it.
 ## Disclaimer
 
 Larpboard is an independent project. It is not affiliated with, endorsed by or sponsored by Shopify, Meta, TikTok or any other company whose products it resembles. All trademarks belong to their owners. The data it shows is simulated. Use it for mockups, demos and education, and don't present generated screens as real business results.
+
+## Credits
+
+- iOS 26 wallpapers are Apple's. They are not stored in this repo: the app loads them at runtime from [iClarified](https://www.iclarified.com/97554/download-the-official-ios-26-wallpaper-for-iphone) through the [wsrv.nl](https://wsrv.nl) image proxy.
+- Shopify icon by [Icons8](https://icons8.com), loaded the same way.
+- Land data from [Natural Earth](https://www.naturalearthdata.com/) via [world-atlas](https://github.com/topojson/world-atlas), hexagons from [H3](https://h3geo.org/).
 
 ## License
 

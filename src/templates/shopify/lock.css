@@ -37,6 +37,7 @@
 .lk-item.grouped .lk-note { z-index: 1; }
 
 .lk-appicon { width: 38px; height: 38px; border-radius: 9.5px; background: #fff; display: grid; place-items: center; flex-shrink: 0; box-shadow: inset 0 0 0 0.5px rgba(0,0,0,.08); margin-top: 1px; }
+.lk-appicon img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; display: block; }
 .lk-appicon.green { background: linear-gradient(180deg, #95bf47, #5e8e3e); }
 .lk-text { flex: 1; min-width: 0; }
 .lk-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
