@@ -1,12 +1,13 @@
 import { useMemo } from 'react';
-import { ChevronLeft, Plus, Minus, Search, Globe as GlobeIcon, Eye, Map, Maximize2, ShoppingCart, CreditCard, PackageCheck } from 'lucide-react';
+import { ChevronLeft, Plus, Minus, Search, Globe as GlobeIcon, Eye, Map, Maximize2, Inbox, Tag, Menu } from 'lucide-react';
 import { Globe } from '../../lib/Globe';
 import { LineChart } from '../../lib/charts';
 import { DEFAULT_CITIES, parseCities, useLiveSim, type Snapshot } from '../../lib/livesim';
 import { money, num, parseRows, series, toNum } from '../../lib/data';
 import type { Cfg } from '../types';
 import { AdminFrame, SidekickBar, adminSize } from './admin';
-import { Phone, StatusBar } from './mobileParts';
+import { Phone } from './mobileParts';
+import { IOSStatusBar } from './ios';
 import './mobile.css';
 import './live.css';
 
@@ -181,62 +182,88 @@ function Desktop({ c }: { c: Cfg }) {
 
 // ---------------------------------------------------------------- mobile
 
-function MBehavior({ snap }: { snap: Snapshot }) {
-  const items: [typeof ShoppingCart, string, number][] = [
-    [ShoppingCart, 'Active carts', snap.carts],
-    [CreditCard, 'Checking out', snap.checkout],
-    [PackageCheck, 'Purchased', snap.purchased],
-  ];
+// Mobile Live View, measured from a real iPhone 17 Pro screenshot of the Shopify app (pt).
+function TabHome() {
   return (
-    <div className="lv-behavior">
-      {items.map(([Icon, l, v]) => (
-        <div key={l}>
-          <div className="lv-blabel"><Icon size={14} />{l}</div>
-          <div className="lv-bval">{num(v)}</div>
-        </div>
-      ))}
+    <svg width="24" height="22" viewBox="0 0 24 22">
+      <path d="M10.6 1.1a2.2 2.2 0 0 1 2.8 0l8.7 7.2c.6.5.9 1.2.9 1.9v8.6a2.4 2.4 0 0 1-2.4 2.4H3.4A2.4 2.4 0 0 1 1 18.8v-8.6c0-.7.3-1.4.9-1.9z" fill="#1a1a1a" />
+      <rect x="7" y="15" width="10" height="2.2" rx="1.1" fill="#fff" />
+    </svg>
+  );
+}
+
+function SidekickFace() {
+  return (
+    <svg width="26" height="26" viewBox="0 0 26 26">
+      <circle cx="13" cy="13" r="11.5" fill="#fff" stroke="#303030" strokeWidth="1.6" />
+      <path d="M3.4 9.6c2.6-3.4 5.8-5 9.6-5s7 1.6 9.6 5" fill="none" stroke="#303030" strokeWidth="1.6" />
+      <rect x="4.6" y="10" width="7.4" height="5.2" rx="2.2" fill="#303030" />
+      <rect x="14" y="10" width="7.4" height="5.2" rx="2.2" fill="#303030" />
+      <rect x="12" y="11.6" width="2" height="1.4" fill="#303030" />
+      <path d="M9.6 19c2.2 1.3 4.6 1.3 6.8 0" fill="none" stroke="#303030" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function MCard({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="mlv-card mlv-metric">
+      <div className="mlv-ct">{label}</div>
+      <div className="mlv-val">{value}</div>
     </div>
   );
 }
 
 function Mobile({ c }: { c: Cfg }) {
-  const { sim, snap, hour } = useLive(c);
-  const seed = toNum(c.seed, 1);
+  const { sim, snap } = useLive(c);
   const sales = toNum(c.totalSales) + snap.sales;
   const sessions = toNum(c.sessions) + snap.sessions;
   const orders = toNum(c.orders) + snap.orders;
+  const W = 402, H = 874;
   return (
-    <Phone c={c}>
-      <StatusBar time={c.time} battery={toNum(c.battery, 80)} />
-      <div className="sm-navbar">
-        <ChevronLeft size={26} />
-        <div className="sm-navtitle">Live View</div>
-        <span className="sm-justnow lv-mjust"><i />Just now</span>
-      </div>
-      <div className="sm-scroll">
-        <div className="lv-mglobe">
-          <Globe width={358} height={340} distance={10} {...globeProps(c, sim)} />
-          <div className="lv-mlegend">
-            <span><i className="na-orderdot" />Orders</span>
-            <span><HexIcon size={11} />Visitors</span>
+    <Phone c={c} w={W} h={H}>
+      <div className="mlv">
+        <div className="mlv-globe">
+          <Globe width={W} height={380} distance={9.05} {...globeProps(c, sim)} />
+        </div>
+        <IOSStatusBar left={c.time} dark battery={toNum(c.battery, 80)} silent={!!c.silent} />
+        <div className="mlv-head">
+          <span className="mlv-round back"><ChevronLeft size={22} strokeWidth={2.2} /></span>
+          <span className="mlv-title">Live View</span>
+        </div>
+        <div className="mlv-legend">
+          <span><i className="o" />Orders</span>
+          <span><i className="v" />Visitors right now</span>
+        </div>
+        <span className="mlv-round tool s1"><Search size={20} strokeWidth={2.3} /></span>
+        <span className="mlv-round tool s2"><Map size={18} strokeWidth={2.3} /></span>
+        <div className="mlv-grid">
+          <MCard label="Visitors right now" value={num(snap.visitors)} />
+          <MCard label="Total sales" value={money(sales, c.currency, sales % 1 ? 2 : 0)} />
+          <MCard label="Sessions" value={num(sessions)} />
+          <MCard label="Orders" value={num(orders)} />
+        </div>
+        <div className="mlv-card mlv-behavior">
+          <div className="mlv-ct">Customer behavior</div>
+          <div className="mlv-bcols">
+            {([['Active carts', snap.carts], ['Checking out', snap.checkout], ['Purchased', snap.purchased]] as const).map(([l, v]) => (
+              <div key={l}>
+                <div className="mlv-blabel">{l}</div>
+                <div className="mlv-bval">{num(v)}</div>
+              </div>
+            ))}
           </div>
         </div>
-        <div className="sm-card lv-mvis">
-          <div>
-            <div className="sm-ct">Visitors right now</div>
-            <div className="sm-bignum">{num(snap.visitors)}</div>
+        <div className="mlv-fade" />
+        <div className="mlv-tabs">
+          <span className="mlv-tabcircle"><Search size={21} strokeWidth={1.9} /></span>
+          <div className="mlv-pill">
+            <span className="on"><TabHome /></span>
+            <span><Inbox size={22} strokeWidth={1.8} /></span>
+            <span><Tag size={21} strokeWidth={1.8} /></span>
+            <span><Menu size={23} strokeWidth={1.8} /></span>
           </div>
-          <LineChart width={150} height={46} points={24} series={[{ data: todaySeries(snap.visitors * 6, hour, seed + 1), color: SPARK, fill: false, width: 1.8 }]} yAxis={false} xAxis={false} grid={false} />
-        </div>
-        <div className="sm-grid2">
-          <div className="sm-card"><div className="sm-ct">Total sales</div><div className="sm-mval">{money(sales, c.currency)}</div></div>
-          <div className="sm-card"><div className="sm-ct">Orders</div><div className="sm-mval">{num(orders)}</div></div>
-          <div className="sm-card"><div className="sm-ct">Sessions</div><div className="sm-mval">{num(sessions)}</div></div>
-          <div className="sm-card"><div className="sm-ct">Purchased</div><div className="sm-mval">{num(snap.purchased)}</div></div>
-        </div>
-        <div className="sm-card">
-          <div className="sm-ct" style={{ marginBottom: 10 }}>Customer behavior</div>
-          <MBehavior snap={snap} />
+          <span className="mlv-tabcircle"><SidekickFace /></span>
         </div>
       </div>
     </Phone>
@@ -287,6 +314,7 @@ Klaviyo`,
   viewW: 1680,
   viewH: 1050,
   frame: false,
+  silent: false,
   time: '9:41',
   battery: 82,
 };

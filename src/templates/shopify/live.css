@@ -46,13 +46,36 @@
 .na-zoom span { width: 26px; height: 26px; border-radius: 50%; background: #ebebeb; display: grid; place-items: center; color: #303030; }
 .na-zoom span.dim { background: #f6f6f6; color: #c4c4c4; }
 
-/* ---------- Live View, mobile ---------- */
-.lv-behavior { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.lv-blabel { display: flex; align-items: center; gap: 5px; color: #616161; font-size: 12px; font-weight: 550; white-space: nowrap; }
-.lv-bval { font-size: 20px; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
-.lv-mglobe { position: relative; border-radius: 16px; overflow: hidden; background: #fff; flex-shrink: 0; box-shadow: 0 1px 0 rgba(26,26,26,.07), 0 0 0 1px rgba(26,26,26,.06); }
-.lv-mlegend { position: absolute; left: 12px; bottom: 10px; display: flex; gap: 14px; font-size: 12px; font-weight: 550; color: #303030; }
-.lv-mlegend span { display: inline-flex; align-items: center; gap: 6px; }
-.lv-mlegend .na-orderdot { width: 11px; height: 11px; }
-.lv-mvis { display: flex; align-items: center; justify-content: space-between; }
-.lv-mjust i { background: #13ACF0; box-shadow: 0 0 0 3px rgba(19,172,240,.18); }
+/* ---------- Live View, mobile (iPhone 17 Pro, measured from the Shopify app) ---------- */
+.mlv { position: absolute; inset: 0; background: #fff; overflow: hidden; color: #1a1a1a; font-family: -apple-system, 'SF Pro Text', 'Inter Variable', Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+.mlv-globe { position: absolute; left: 0; top: 125px; pointer-events: none; }
+.mlv-round { position: absolute; width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.86); display: grid; place-items: center; color: #1a1a1a; box-shadow: 0 0 0 0.75px rgba(0,0,0,.10), 0 4px 14px rgba(0,0,0,.10), inset 0 1px 0 rgba(255,255,255,.9); z-index: 3; }
+.mlv-head { position: absolute; left: 16px; top: 62px; height: 44px; display: flex; align-items: center; z-index: 3; }
+.mlv-head .mlv-round.back { position: relative; }
+.mlv-title { margin-left: 13px; font-size: 16px; font-weight: 600; letter-spacing: -0.3px; }
+.mlv-legend { position: absolute; left: 22px; top: 137px; display: flex; gap: 22px; font-size: 14px; letter-spacing: -0.2px; color: #303030; z-index: 3; }
+.mlv-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.mlv-legend i { width: 9px; height: 9px; border-radius: 50%; }
+.mlv-legend i.o { background: #8F71EF; box-shadow: 0 0 0 2.5px #E3DBFC; }
+.mlv-legend i.v { background: #47A8EB; box-shadow: 0 0 0 2.5px #D6ECFB; }
+.mlv-round.tool { top: 129px; box-shadow: 0 0 0 1.5px rgba(0,0,0,.16), 0 5px 10px rgba(0,0,0,.14), inset 0 1px 0 rgba(255,255,255,.9); }
+.mlv-round.tool.s1 { left: 293px; }
+.mlv-round.tool.s2 { left: 345px; }
+.mlv-grid { position: absolute; left: 16px; right: 13px; top: 512px; display: grid; grid-template-columns: 1fr 1fr; gap: 9px 8px; z-index: 2; }
+.mlv-card { background: #fff; border-radius: 13px; border: 1px solid #e6e6e6; box-shadow: 0 1px 2px rgba(0,0,0,.03); }
+.mlv-metric { height: 75px; padding: 14px 15px 0; }
+.mlv-ct { font-size: 16.5px; font-weight: 650; letter-spacing: -0.3px; line-height: 20px; color: #1a1a1a; text-decoration: underline dotted #8a8a8a; text-decoration-thickness: 1.5px; text-underline-offset: 3.5px; width: max-content; }
+.mlv-val { font-size: 16px; font-weight: 650; margin-top: 5px; letter-spacing: -0.2px; font-variant-numeric: tabular-nums; }
+.mlv-behavior { position: absolute; left: 16px; right: 13px; top: 680px; height: 220px; padding: 17px 15px 0; z-index: 2; }
+.mlv-bcols { display: grid; grid-template-columns: 123px 122px 1fr; margin-top: 9px; }
+.mlv-bcols > div { position: relative; height: 120px; padding-left: 11px; }
+.mlv-bcols > div:first-child { padding-left: 0; }
+.mlv-bcols > div + div::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: #ebebeb; }
+.mlv-blabel { font-size: 13.5px; color: #303030; letter-spacing: -0.1px; }
+.mlv-bval { font-size: 15px; font-weight: 550; color: #1a1a1a; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.mlv-fade { position: absolute; left: 0; right: 0; bottom: 0; height: 150px; background: linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,.85) 45%, #fff 75%); z-index: 3; }
+.mlv-tabs { position: absolute; left: 24px; right: 21px; top: 791px; height: 56px; display: flex; align-items: center; justify-content: space-between; z-index: 4; }
+.mlv-tabcircle { width: 56px; height: 56px; border-radius: 50%; background: rgba(255,255,255,.92); display: grid; place-items: center; color: #303030; box-shadow: 0 0 0 0.75px rgba(0,0,0,.06), 0 6px 20px rgba(0,0,0,.10); }
+.mlv-pill { width: 222px; height: 56px; border-radius: 28px; background: rgba(255,255,255,.92); display: flex; align-items: center; justify-content: space-around; padding: 0 6px; color: #303030; box-shadow: 0 0 0 0.75px rgba(0,0,0,.06), 0 6px 20px rgba(0,0,0,.10); }
+.mlv-pill span { width: 50px; height: 44px; border-radius: 22px; display: grid; place-items: center; }
+.mlv-pill span.on { background: #ebebeb; }
