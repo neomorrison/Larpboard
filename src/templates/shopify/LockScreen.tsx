@@ -6,7 +6,6 @@ import { money, parseDate, rng, toNum } from '../../lib/data';
 import { proxied, useWallpaper } from '../../lib/wallpapers';
 import { useSFPro } from '../../lib/sfFont';
 import type { Cfg } from '../types';
-import { ShopifyBag } from './common';
 import { IOSStatusBar, iosLockDate } from './ios';
 import './lock.css';
 
@@ -16,6 +15,7 @@ export const LOCK_H = 874;
 // the edges, flashlight/camera centres 74 pt in and 80 pt up, weather widget top at 690.
 const VIEW_TOP = 236; // notifications live between the clock and the widgets / quick actions
 const CARD_X = 14;
+export const MAX_NOTES = 500;
 
 function fill(tpl: string, vars: Record<string, string>) {
   return String(tpl ?? '').replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? `{${k}}`);
@@ -74,17 +74,10 @@ function CameraGlyph() {
 
 const SHOPIFY_ICON = 'https://img.icons8.com/color/1200/shopify.jpg';
 
-function AppIcon({ style }: { style: string }) {
-  if (style === 'logo' || !style)
-    return (
-      <div className="lk-appicon">
-        <img src={proxied(SHOPIFY_ICON, 152)} crossOrigin="anonymous" alt="" />
-      </div>
-    );
-  const green = style === 'green';
+function AppIcon() {
   return (
-    <div className={'lk-appicon' + (green ? ' green' : '')}>
-      <ShopifyBag size={green ? 25 : 27} color={green ? '#fff' : '#95BF47'} s={green ? '#5E8E3E' : '#fff'} />
+    <div className="lk-appicon">
+      <img src={proxied(SHOPIFY_ICON, 152)} crossOrigin="anonymous" alt="" />
     </div>
   );
 }
@@ -108,15 +101,17 @@ export function LockScreen({ c }: { c: Cfg }) {
   const grouped = !!c.stackMore;
 
   const r = rng(toNum(c.seed, 1) * 31 + 7);
-  const n = Math.max(1, Math.min(40, toNum(c.notifCount, 8)));
+  const n = Math.max(1, Math.min(MAX_NOTES, Math.round(toNum(c.notifCount, 8))));
   const aov = toNum(c.notifAov, 60), spread = toNum(c.notifSpread, 0.4);
   const start = toNum(c.startOrder, 1001), step = Math.max(0, toNum(c.minutesApart, 3));
+  const timeSpread = Math.max(0, Math.min(1, toNum(c.minutesSpread, 0.5)));
   const channels = String(c.notifChannels || 'Online Store').split(',').map((s) => s.trim()).filter(Boolean);
   let mins = 0;
   const notes = Array.from({ length: n }, (_, i) => {
     const amount = Math.max(5, aov * (1 + spread * (r() * 2 - 1)));
     const items = 1 + Math.floor(r() * r() * 4);
-    if (i > 0) mins += Math.max(1, Math.round(step * (0.5 + r())));
+    // gap to the previous (older) order: the set minutes, varied by up to +/- timeSpread
+    if (i > 0) mins += Math.max(0, step * (1 + timeSpread * (r() * 2 - 1)));
     const vars = {
       store: c.storeName,
       order: String(start - i),
@@ -124,7 +119,7 @@ export function LockScreen({ c }: { c: Cfg }) {
       items: `${items} item${items > 1 ? 's' : ''}`,
       channel: channels[Math.floor(r() * channels.length)] ?? 'Online Store',
     };
-    return { title: fill(c.notifTitle, vars), body: fill(c.notifBody, vars), when: agoLabel(i === 0 ? toNum(c.newestAgo, 0) : mins + toNum(c.newestAgo, 0), c.time) };
+    return { title: fill(c.notifTitle, vars), body: fill(c.notifBody, vars), when: agoLabel(Math.floor(mins + Math.max(0, toNum(c.newestAgo, 0))), c.time) };
   });
   const shown = grouped ? notes.slice(0, 1) : notes;
 
@@ -148,7 +143,9 @@ export function LockScreen({ c }: { c: Cfg }) {
   const restTop = Math.max(64, viewH - listH - 4);
   const maxScroll = Math.max(0, listH - (viewH - restTop) + 40);
   const [scroll, setScroll] = useState(() => toNum(c.scrollY, 0));
-  useEffect(() => setScroll(Math.max(0, Math.min(maxScroll, toNum(c.scrollY, 0)))), [c.scrollY, maxScroll]);
+  // the 'start scrolled by' field sets the position. A changed list height (fonts loading, more
+  // notifications) never resets it: the value shown is clamped at render time instead.
+  useEffect(() => setScroll(Math.max(0, toNum(c.scrollY, 0))), [c.scrollY]);
   const rootRef = useRef<HTMLDivElement>(null);
   const live = useRef({ maxScroll });
   live.current.maxScroll = maxScroll;
@@ -200,7 +197,7 @@ export function LockScreen({ c }: { c: Cfg }) {
                   </>
                 )}
                 <Glass blur={wp?.blur} x={CARD_X} y={y} dark={dark} className="lk-note">
-                  <AppIcon style={c.iconStyle} />
+                  <AppIcon />
                   <div className="lk-text">
                     <div className="lk-row">
                       <span className="lk-title">{x.title}</span>

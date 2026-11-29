@@ -238,7 +238,7 @@ function migrate(configs: Record<string, Cfg>): Record<string, Cfg> {
     out['shopify-mobile'] = { ...mob, wallpaper: 'sky-dark', stackMore: 0 };
   }
   const m2 = out['shopify-mobile'];
-  if (m2 && m2.wallpaper === 'liquid' && m2.iconStyle === 'white') out['shopify-mobile'] = { ...m2, wallpaper: 'sky-dark', iconStyle: 'logo' };
+  if (m2 && m2.wallpaper === 'liquid' && m2.iconStyle === 'white') out['shopify-mobile'] = { ...m2, wallpaper: 'sky-dark' };
   const m3 = out['shopify-mobile'];
   if (m3 && m3.notifTitle === '{store}' && !('weather' in m3))
     out['shopify-mobile'] = { ...m3, notifTitle: 'Order #{order}', notifBody: '{amount}, {items} from {channel} • {store}', carrier: 'VZW Wi-Fi', silent: true, island: true, weather: true, weatherTemp: '56°', weatherCond: 'Cloudy', weatherHL: 'H:72° L:53°' };
