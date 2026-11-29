@@ -2,6 +2,15 @@
 
 Screenshot studio for simulated commerce and ads dashboards. Type in a few numbers, get a pixel-clean PNG.
 
+![Shopify Live View](docs/shopify-live.png)
+
+| | |
+| --- | --- |
+| ![Analytics](docs/shopify-analytics.png) | ![Meta Ads](docs/meta-ads.png) |
+| ![TikTok Ads](docs/tiktok-ads.png) | ![Revenue dashboard](docs/revenue-dashboard.png) |
+
+<img src="docs/shopify-notifications.png" width="260" alt="Order notifications">
+
 ## Templates
 
 | Template | Views |
