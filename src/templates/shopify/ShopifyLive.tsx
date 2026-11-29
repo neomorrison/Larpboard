@@ -1,22 +1,17 @@
 import { useMemo } from 'react';
-import {
-  ChevronLeft, ChevronRight, Plus, Minus, Search, PanelLeft, House, Inbox, Tag, User, Gauge, BadgePercent, Image,
-  Globe as GlobeIcon, Landmark, ChartColumn, Store, Settings, Bell, Eye, Map, Maximize2, Mic, AudioLines, PanelRight,
-  Smartphone, ShoppingCart, CreditCard, PackageCheck,
-} from 'lucide-react';
+import { ChevronLeft, Plus, Minus, Search, Globe as GlobeIcon, Eye, Map, Maximize2, ShoppingCart, CreditCard, PackageCheck } from 'lucide-react';
 import { Globe } from '../../lib/Globe';
 import { LineChart } from '../../lib/charts';
 import { DEFAULT_CITIES, parseCities, useLiveSim, type Snapshot } from '../../lib/livesim';
 import { money, num, parseRows, series, toNum } from '../../lib/data';
 import type { Cfg } from '../types';
-import { ShopifyBag } from './common';
+import { AdminFrame, SidekickBar, adminSize } from './admin';
 import { Phone, StatusBar } from './mobileParts';
 import './mobile.css';
 import './live.css';
 
 const SPARK = '#13ACF0';
 const COL_W = 494;
-const SIDE_W = 220;
 
 function useLive(c: Cfg) {
   const cities = useMemo(() => parseCities(c.cities), [c.cities]);
@@ -63,75 +58,7 @@ function HexIcon({ color = '#079EE1', size = 12 }: { color?: string; size?: numb
   );
 }
 
-function SidekickGlyph() {
-  return (
-    <span className="na-skglyph">
-      <i />
-    </span>
-  );
-}
-
 // ---------------------------------------------------------------- desktop
-
-function NavItem({ icon: Icon, label, badge, active, sub, bold }: { icon?: any; label: string; badge?: string; active?: boolean; sub?: boolean; bold?: boolean }) {
-  return (
-    <div className={'na-nav' + (active ? ' on' : '') + (sub ? ' sub' : '') + (bold ? ' bold' : '')}>
-      {Icon ? <Icon size={15} strokeWidth={1.9} /> : <span style={{ width: 15 }} />}
-      <span className="na-navlabel">{label}</span>
-      {badge && <b>{badge}</b>}
-    </div>
-  );
-}
-
-function Sidebar({ c }: { c: Cfg }) {
-  const apps = String(c.apps ?? '').split('\n').map((s) => s.trim()).filter(Boolean);
-  const badge = toNum(c.ordersBadge);
-  return (
-    <div className="na-side">
-      <div className="na-sidetop">
-        <ShopifyBag size={22} />
-        <PanelLeft size={15} color="#b5b5b5" />
-      </div>
-      <div className="na-search">
-        <Search size={14} />
-        <span>Search</span>
-        <em>Ctrl K</em>
-      </div>
-      <div className="na-navs">
-        <NavItem icon={House} label="Home" />
-        <NavItem icon={Inbox} label="Orders" badge={badge > 0 ? num(badge) : undefined} />
-        <NavItem icon={Tag} label="Products" />
-        <NavItem icon={User} label="Customers" />
-        <NavItem icon={Gauge} label="Growth" />
-        <NavItem icon={BadgePercent} label="Discounts" />
-        <NavItem icon={Image} label="Content" />
-        <NavItem icon={GlobeIcon} label="Markets" />
-        <NavItem icon={Landmark} label="Finance" />
-        <NavItem icon={ChartColumn} label="Analytics" bold />
-        <NavItem label="Reports" sub />
-        <NavItem label="Live View" sub active />
-        <div className="na-group">Sales channels <ChevronRight size={12} /></div>
-        <NavItem icon={Store} label="Online Store" />
-        <NavItem icon={Smartphone} label="Point of Sale" />
-        <div className="na-group">Apps <ChevronRight size={12} /></div>
-        {apps.map((a) => (
-          <div key={a} className="na-nav">
-            <span className="na-appicon">{a.slice(0, 1)}</span>
-            <span className="na-navlabel">{a}</span>
-          </div>
-        ))}
-      </div>
-      <div className="na-sidebottom">
-        <NavItem icon={Settings} label="Settings" />
-        <div className="na-store">
-          <span className="na-storeav" style={{ background: c.avatarColor }}>{String(c.storeInitials).slice(0, 3)}</span>
-          <span className="na-navlabel">{c.storeName}</span>
-          <Bell size={14} color="#b5b5b5" />
-        </div>
-      </div>
-    </div>
-  );
-}
 
 function MetricCard({ label, value, data }: { label: string; value: string; data: number[] }) {
   return (
@@ -168,9 +95,7 @@ function Behavior({ snap }: { snap: Snapshot }) {
 function Desktop({ c }: { c: Cfg }) {
   const { sim, snap, hour, countryOf } = useLive(c);
   const seed = toNum(c.seed, 1);
-  const W = Math.max(1100, toNum(c.viewW, 1680));
-  const H = Math.max(700, toNum(c.viewH, 1050));
-  const PW = W - SIDE_W - 4, PH = H - 8;
+  const { W, H, PW, PH } = adminSize(c, 1680, 1050);
   const sales = toNum(c.totalSales) + snap.sales;
   const sessions = toNum(c.sessions) + snap.sessions;
   const orders = toNum(c.orders) + snap.orders;
@@ -178,9 +103,7 @@ function Desktop({ c }: { c: Cfg }) {
   const totalCity = snap.byCity.reduce((a, x) => a + x.count, 0) || 1;
   const newV = Math.max(0, totalCity - snap.returning);
   return (
-    <div className="na" style={{ width: W, height: H }}>
-      <Sidebar c={c} />
-      <div className="na-panel" style={{ width: PW, height: PH }}>
+    <AdminFrame c={c} page="Live View" W={W} H={H}>
         <div className="na-globe" style={{ left: (COL_W + 16) / 2 }}>
           <Globe width={PW} height={PH} {...globeProps(c, sim)} />
         </div>
@@ -251,19 +174,8 @@ function Desktop({ c }: { c: Cfg }) {
           <span><Plus size={16} /></span>
           <span className="dim"><Minus size={16} /></span>
         </div>
-        {c.sidekick && (
-          <div className="na-sidekick">
-            <SidekickGlyph />
-            <span className="na-skph">Work with Sidekick</span>
-            <Plus size={15} />
-            <Mic size={14} />
-            <AudioLines size={14} />
-            <i className="na-sksep" />
-            <PanelRight size={14} />
-          </div>
-        )}
-      </div>
-    </div>
+        {c.sidekick && <SidekickBar />}
+    </AdminFrame>
   );
 }
 

@@ -57,16 +57,50 @@ export const TEMPLATES: TemplateDef[] = [
     description: 'Desktop home & analytics',
     Component: ShopifyDesktop,
     defaults: {
-      page: 'analytics', storeName: 'Northwind Goods', storeInitials: 'NG', avatarColor: '#9be3bf',
+      page: 'analytics', storeName: 'Northwind Goods', storeInitials: 'NG', avatarColor: '#2f6bff',
       ...shopifyDataDefaults,
       returningRate: 18.4, addToCartRate: 7.9, checkoutRate: 3.6, discountRate: 6, returnRate: 2.5, shippingRate: 4, taxRate: 7.25,
-      liveVisitors: 38, showLive: true, ordersBadge: 14, paymentsToCapture: 3, lowStock: 2, homeMetric: 'sales', refreshed: 'Today 3:42 PM',
+      liveVisitors: 38, showLive: true, ordersBadge: 14, refreshed: 'today at 3:42 PM',
+      apps: `Flow
+Judge.me Reviews
+Klaviyo`, sidekick: true, viewW: 1440, viewH: 1000,
+      locations: `United States · California, 14820
+United States · Texas, 8410
+United States · New York, 7920
+Canada · Ontario, 4310
+United Kingdom · England, 3880`,
+      socialRefs: `Instagram, 9240
+TikTok, 6120
+Facebook, 3310
+Pinterest, 1180
+YouTube, 640`,
+      greeting1: 'Good afternoon, Alex.', greeting2: 'Let’s continue growing your business.',
+      tasks: `Fulfill orders, 14
+Capture payments, 3
+Review chargebacks, 1`,
+      homeCards: `Launch your next drop | Line up products, a landing page and an email in one place. | Plan drop
+Get paid faster | Turn on accelerated payouts and get funds the next business day. | Turn on
+Get a custom domain | Give your store a branded URL that is easy to find, trust, and remember. | Set up domain`,
+      visitorSpots: `40.7, -74
+34.05, -118.2
+41.9, -87.6
+29.8, -95.4
+43.65, -79.4
+51.5, -0.1
+25.8, -80.2
+47.6, -122.3`,
+      globeLat: 22, globeLon: -78,
     },
     fields: [
       { type: 'select', key: 'page', label: 'Page', options: [{ value: 'analytics', label: 'Analytics' }, { value: 'home', label: 'Home' }] },
-      { type: 'select', key: 'homeMetric', label: 'Home chart metric', when: (c) => c.page === 'home', options: [
-        { value: 'sales', label: 'Total sales' }, { value: 'sessions', label: 'Sessions' }, { value: 'orders', label: 'Orders' }, { value: 'conv', label: 'Conversion rate' },
-      ] },
+      { type: 'section', label: 'Home', when: (c) => c.page === 'home' },
+      { type: 'text', key: 'greeting1', label: 'Greeting line 1', when: (c) => c.page === 'home' },
+      { type: 'text', key: 'greeting2', label: 'Greeting line 2', when: (c) => c.page === 'home' },
+      { type: 'rows', key: 'tasks', label: 'Task pills', rows: 3, hint: 'label, count', when: (c) => c.page === 'home' },
+      { type: 'rows', key: 'homeCards', label: 'Cards', rows: 3, hint: 'title | description | button (up to 3, blank = none)', when: (c) => c.page === 'home' },
+      { type: 'number', key: 'globeLat', label: 'Globe center latitude', when: (c) => c.page === 'home' },
+      { type: 'number', key: 'globeLon', label: 'Globe center longitude', when: (c) => c.page === 'home' },
+      { type: 'rows', key: 'visitorSpots', label: 'Live visitor dots on the globe', rows: 3, hint: 'lat, lon', when: (c) => c.page === 'home' && !!c.showLive },
       ...storeFields,
       ...salesFields,
       { type: 'section', label: 'Funnel & breakdown' },
@@ -77,16 +111,21 @@ export const TEMPLATES: TemplateDef[] = [
       { type: 'number', key: 'returnRate', label: 'Returns', suffix: '% of gross', when: (c) => c.page !== 'home' },
       { type: 'number', key: 'shippingRate', label: 'Shipping', suffix: '% of gross', when: (c) => c.page !== 'home' },
       { type: 'number', key: 'taxRate', label: 'Taxes', suffix: '% of gross', when: (c) => c.page !== 'home' },
-      { type: 'text', key: 'refreshed', label: 'Last refreshed text', when: (c) => c.page !== 'home' },
-      { type: 'toggle', key: 'showLive', label: 'Show live visitors pill' },
-      { type: 'number', key: 'liveVisitors', label: 'Live visitors', when: (c) => c.showLive },
-      { type: 'number', key: 'ordersBadge', label: 'Orders to fulfill (badge)' },
-      { type: 'number', key: 'paymentsToCapture', label: 'Payments to capture', when: (c) => c.page === 'home' },
-      { type: 'number', key: 'lowStock', label: 'Low stock products', when: (c) => c.page === 'home' },
+      { type: 'text', key: 'refreshed', label: 'Refreshed ... text', when: (c) => c.page !== 'home' },
+      { type: 'toggle', key: 'showLive', label: 'Show live visitors', when: (c) => c.page === 'home' },
+      { type: 'number', key: 'liveVisitors', label: 'Live visitors', when: (c) => c.page === 'home' && !!c.showLive },
+      { type: 'number', key: 'ordersBadge', label: 'Orders badge (sidebar)' },
       { type: 'section', label: 'Lists' },
       productRows,
       { type: 'rows', key: 'channels', label: 'Sales channels', rows: 4, hint: 'channel, share. Shares are normalised.', when: (c) => c.page !== 'home' },
       { type: 'rows', key: 'devices', label: 'Device split', rows: 3, hint: 'device, share', when: (c) => c.page !== 'home' },
+      { type: 'rows', key: 'locations', label: 'Sessions by location', rows: 4, hint: 'place, sessions', when: (c) => c.page !== 'home' },
+      { type: 'rows', key: 'socialRefs', label: 'Sales by social referrer', rows: 4, hint: 'network, sales', when: (c) => c.page !== 'home' },
+      { type: 'section', label: 'Window' },
+      { type: 'rows', key: 'apps', label: 'Sidebar apps', rows: 3, hint: 'one app name per line' },
+      { type: 'toggle', key: 'sidekick', label: 'Show Sidekick bar', when: (c) => c.page !== 'home' },
+      { type: 'number', key: 'viewW', label: 'Width', suffix: 'px' },
+      { type: 'number', key: 'viewH', label: 'Height', suffix: 'px' },
       ...timeFields(),
     ],
   },

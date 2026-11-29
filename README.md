@@ -6,8 +6,9 @@ Screenshot studio for simulated commerce and ads dashboards. Type in a few numbe
 
 | | |
 | --- | --- |
-| ![Analytics](docs/shopify-analytics.png) | ![Meta Ads](docs/meta-ads.png) |
-| ![TikTok Ads](docs/tiktok-ads.png) | ![Revenue dashboard](docs/revenue-dashboard.png) |
+| ![Analytics](docs/shopify-analytics.png) | ![Home](docs/shopify-home.png) |
+| ![Meta Ads](docs/meta-ads.png) | ![TikTok Ads](docs/tiktok-ads.png) |
+| ![Revenue dashboard](docs/revenue-dashboard.png) | |
 
 <img src="docs/shopify-notifications.png" width="260" alt="Order notifications">
 
@@ -15,7 +16,7 @@ Screenshot studio for simulated commerce and ads dashboards. Type in a few numbe
 
 | Template | Views |
 | --- | --- |
-| Shopify Admin | Desktop Analytics page, desktop Home page |
+| Shopify Admin | Current admin design (black sidebar, floating panel): Analytics overview with every card, and the new Home (metric strip, dotted globe, Sidekick prompt, task pills, cards) |
 | Shopify Mobile | App home (iPhone), lock screen order notifications, optional device frame |
 | Shopify Live View | Desktop (current admin layout) and mobile. The globe is rebuilt from the real Live View: H3 hexagon land, Shopify's colors, lighting, rim glow and camera, visitor hexes, order arcs and disks, store pin |
 | Meta Ads Manager | Campaigns / Ad sets / Ads table with delivery status, budgets, results, ROAS and totals |
