@@ -1,4 +1,4 @@
-import { Dice5 } from 'lucide-react';
+import { Dice5, ImagePlus, X } from 'lucide-react';
 import type { Cfg, Field } from '../templates/types';
 
 export function Editor({ fields, cfg, set }: { fields: Field[]; cfg: Cfg; set: (k: string, v: unknown) => void }) {
@@ -70,6 +70,21 @@ export function Editor({ fields, cfg, set }: { fields: Field[]; cfg: Cfg; set: (
               </>
             );
             break;
+          case 'image':
+            input = (
+              <>
+                <div className="ed-image">
+                  {v ? <img src={v} alt="" /> : <span className="ed-imgempty"><ImagePlus size={16} /></span>}
+                  <span className="ed-imgbtn">
+                    {v ? 'Replace' : 'Upload'}
+                    <input type="file" accept="image/*" onChange={(e) => { const file = e.target.files?.[0]; if (file) readImage(file, f.maxW ?? 1206, f.maxH ?? 2622).then((url) => set(f.key, url)); e.target.value = ''; }} />
+                  </span>
+                  {v && <button title="Remove" onClick={(e) => { e.preventDefault(); set(f.key, ''); }}><X size={14} /></button>}
+                </div>
+                {f.hint && <div className="ed-hint">{f.hint}</div>}
+              </>
+            );
+            break;
           case 'seed':
             input = (
               <div className="ed-seed">
@@ -90,4 +105,22 @@ export function Editor({ fields, cfg, set }: { fields: Field[]; cfg: Cfg; set: (
       })}
     </div>
   );
+}
+
+/** Reads an image file, scales it down to fit maxW x maxH and returns a JPEG data URL (keeps localStorage small). */
+function readImage(file: File, maxW: number, maxH: number): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, maxW / img.width, maxH / img.height);
+      const cv = document.createElement('canvas');
+      cv.width = Math.round(img.width * k);
+      cv.height = Math.round(img.height * k);
+      cv.getContext('2d')!.drawImage(img, 0, 0, cv.width, cv.height);
+      URL.revokeObjectURL(img.src);
+      resolve(cv.toDataURL('image/jpeg', 0.9));
+    };
+    img.onerror = reject;
+    img.src = URL.createObjectURL(file);
+  });
 }

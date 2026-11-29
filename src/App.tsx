@@ -31,7 +31,7 @@ export default function App() {
     const q = new URLSearchParams(window.location.search).get('t');
     return q && TEMPLATES.some((t) => t.id === q) ? q : load('tid', TEMPLATES[0].id);
   });
-  const [configs, setConfigs] = useState<Record<string, Cfg>>(() => load('configs', {}));
+  const [configs, setConfigs] = useState<Record<string, Cfg>>(() => migrate(load('configs', {})));
   const [presets, setPresets] = useState<Preset[]>(() => load('presets', []));
   const [fit, setFit] = useState(true);
   const [pixelRatio, setPixelRatio] = useState(2);
@@ -226,4 +226,16 @@ export default function App() {
       </main>
     </div>
   );
+}
+
+/** Moves settings saved by older versions onto the current defaults where those changed. */
+function migrate(configs: Record<string, Cfg>): Record<string, Cfg> {
+  const out = { ...configs };
+  const live = out['shopify-live'];
+  if (live && live.focusLon === -60) out['shopify-live'] = { ...live, focusLon: -90 };
+  const mob = out['shopify-mobile'];
+  if (mob && !('appearance' in mob)) {
+    out['shopify-mobile'] = { ...mob, wallpaper: mob.wallpaper === 'graphite' ? 'graphite' : 'liquid', stackMore: 0 };
+  }
+  return out;
 }

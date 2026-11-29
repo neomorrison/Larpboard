@@ -73,3 +73,10 @@ button { cursor: pointer; }
 .capture { transform-origin: top left; position: absolute; top: 0; left: 0; width: max-content; }
 .capture > * { box-shadow: 0 20px 60px rgba(0,0,0,.45); }
 .toast { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); background: #fff; color: #111; padding: 8px 14px; border-radius: 10px; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+
+.ed-image { display: flex; align-items: center; gap: 8px; }
+.ed-image img, .ed-imgempty { width: 36px; height: 52px; border-radius: 6px; object-fit: cover; border: 1px solid var(--line); flex-shrink: 0; }
+.ed-imgempty { display: grid; place-items: center; color: var(--muted); }
+.ed-imgbtn { position: relative; overflow: hidden; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); font-size: 12px; cursor: pointer; }
+.ed-imgbtn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.ed-image button { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; }

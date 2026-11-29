@@ -43,7 +43,7 @@ Good for landing pages, pitch decks, course and tutorial material, UI demos, des
 | Template | What you get | Try it |
 | --- | --- | --- |
 | Store admin | Analytics overview (metric cards, sales over time, breakdown, channels, products, funnel, devices, locations) and the new Home (metric strip, dotted globe, prompt, task pills, cards) | [Open](https://neomorrison.github.io/Larpboard/?t=shopify-desktop) |
-| Store mobile | Phone app home and a lock screen full of order notifications, optional device frame | [Open](https://neomorrison.github.io/Larpboard/?t=shopify-mobile) |
+| Store mobile | Phone app home, and an iOS 26 lock screen with Liquid Glass order notifications you can scroll with the mouse wheel, six wallpapers or your own, optional device frame | [Open](https://neomorrison.github.io/Larpboard/?t=shopify-mobile) |
 | Live view | Desktop and mobile. 3D hexagon globe, visitors, order arcs, store pin, live counters | [Open](https://neomorrison.github.io/Larpboard/?t=shopify-live) |
 | Meta-style ads manager | Campaigns, ad sets or ads with delivery status, budgets, results, reach, ROAS and totals | [Open](https://neomorrison.github.io/Larpboard/?t=meta-ads) |
 | TikTok-style ads manager | Overview cards, dual-axis chart and campaign table | [Open](https://neomorrison.github.io/Larpboard/?t=tiktok-ads) |

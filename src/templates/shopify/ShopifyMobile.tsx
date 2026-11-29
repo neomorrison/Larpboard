@@ -1,22 +1,15 @@
-import { Bell, Calendar, ChevronDown, Search, Lock, Flashlight, Camera } from 'lucide-react';
+import { Bell, Calendar, ChevronDown, Search } from 'lucide-react';
 import { LineChart } from '../../lib/charts';
-import { compactMoney, lockDate, money, num, parseDate, pct, rng, toNum } from '../../lib/data';
+import { compactMoney, money, num, pct, toNum } from '../../lib/data';
 import type { Cfg } from '../types';
-import { Delta, ShopifyBag, shopData } from './common';
+import { Delta, shopData } from './common';
+import { LockScreen, LOCK_H, LOCK_W } from './LockScreen';
 import { Phone, StatusBar, TabBar } from './mobileParts';
 import './shopify.css';
 import './mobile.css';
 
 const BLUE = '#2c9cf5';
 const PREV = '#a5d4fb';
-
-export const WALLPAPERS: Record<string, string> = {
-  dusk: 'linear-gradient(170deg, #2b1d5c 0%, #7a3b8f 38%, #e0716b 72%, #f6b26b 100%)',
-  ocean: 'linear-gradient(165deg, #031b3d 0%, #0b4f8a 45%, #1aa3c8 80%, #8fe3e8 100%)',
-  graphite: 'linear-gradient(170deg, #0d0d0f 0%, #2a2b31 55%, #4a4c55 100%)',
-  forest: 'linear-gradient(170deg, #07261c 0%, #145a3c 50%, #5aa36b 85%, #c9e3a0 100%)',
-  sunset: 'linear-gradient(175deg, #1c2a6b 0%, #c2456c 50%, #ff9a5a 85%, #ffd27a 100%)',
-};
 
 function Home({ c }: { c: Cfg }) {
   const d = shopData(c);
@@ -69,60 +62,7 @@ function Home({ c }: { c: Cfg }) {
   );
 }
 
-function fill(tpl: string, vars: Record<string, string>) {
-  return tpl.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? `{${k}}`);
-}
-
-function Notifications({ c }: { c: Cfg }) {
-  const r = rng(toNum(c.seed, 1) * 31 + 7);
-  const n = Math.max(1, Math.min(8, toNum(c.notifCount, 5)));
-  const aov = toNum(c.notifAov, 60), spread = toNum(c.notifSpread, 0.4);
-  const start = toNum(c.startOrder, 1001), step = toNum(c.minutesApart, 3);
-  const channels = String(c.notifChannels || 'Online Store').split(',').map((s) => s.trim()).filter(Boolean);
-  const notes = Array.from({ length: n }, (_, i) => {
-    const amount = Math.max(5, aov * (1 + spread * (r() * 2 - 1)));
-    const items = 1 + Math.floor(r() * r() * 4);
-    const mins = i * step + (i ? Math.floor(r() * step) : 0);
-    const when = i === 0 ? 'now' : mins < 60 ? `${mins}m ago` : `${Math.floor(mins / 60)}h ago`;
-    const vars = {
-      store: c.storeName,
-      order: String(start - i),
-      amount: money(amount, c.currency),
-      items: `${items} item${items > 1 ? 's' : ''}`,
-      channel: channels[Math.floor(r() * channels.length)] ?? 'Online Store',
-    };
-    return { title: fill(c.notifTitle, vars), body: fill(c.notifBody, vars), when };
-  });
-  const stack = toNum(c.stackMore) > 0;
-  return (
-    <div className="ls" style={{ background: WALLPAPERS[c.wallpaper] ?? WALLPAPERS.dusk }}>
-      <StatusBar time={c.time} battery={toNum(c.battery, 80)} light />
-      <div className="ls-lock"><Lock size={20} /></div>
-      <div className="ls-date">{c.lockDate || lockDate(parseDate(c.endDate))}</div>
-      <div className="ls-clock">{c.time}</div>
-      <div className="ls-list">
-        {notes.map((x, i) => (
-          <div key={i} className={'ls-note' + (stack && i === notes.length - 1 ? ' ls-stack' : '')}>
-            <div className="ls-icon"><ShopifyBag size={26} color="#fff" /></div>
-            <div className="ls-text">
-              <div className="ls-row">
-                <span className="ls-title">{x.title}</span>
-                <span className="ls-when">{x.when}</span>
-              </div>
-              <div className="ls-body">{x.body}</div>
-            </div>
-          </div>
-        ))}
-      </div>
-      <div className="ls-bottom">
-        <div className="ls-btn"><Flashlight size={22} /></div>
-        <div className="ls-btn"><Camera size={22} /></div>
-      </div>
-      <div className="sm-homebar" />
-    </div>
-  );
-}
-
 export function ShopifyMobile({ c }: { c: Cfg }) {
-  return <Phone c={c}>{c.view === 'notifications' ? <Notifications c={c} /> : <Home c={c} />}</Phone>;
+  if (c.view === 'notifications') return <Phone c={c} w={LOCK_W} h={LOCK_H}><LockScreen c={c} /></Phone>;
+  return <Phone c={c}><Home c={c} /></Phone>;
 }

@@ -278,7 +278,7 @@ Judge.me Reviews
 Klaviyo`,
   sidekick: true,
   focusLat: 30,
-  focusLon: -60,
+  focusLon: -90,
   zoom: 1,
   autoRotate: false,
   showPin: true,

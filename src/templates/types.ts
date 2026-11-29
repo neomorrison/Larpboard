@@ -16,6 +16,7 @@ export type Field = Base &
     | { type: 'range'; key: string; label: string; min: number; max: number; step: number }
     | { type: 'rows'; key: string; label: string; hint?: string; rows?: number }
     | { type: 'seed'; key: string; label: string }
+    | { type: 'image'; key: string; label: string; hint?: string; maxW?: number; maxH?: number }
   );
 
 export interface TemplateDef {

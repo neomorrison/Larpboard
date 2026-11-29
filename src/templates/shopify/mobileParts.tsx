@@ -53,9 +53,9 @@ export function TabBar({ active, badge }: { active: string; badge?: number }) {
   );
 }
 
-/** 390×844 iPhone screen, optionally inside a device frame. */
-export function Phone({ c, children, dark = false }: { c: Cfg; children: ReactNode; dark?: boolean }) {
-  const screen = <div className={'sm-screen' + (dark ? ' dark' : '')}>{children}</div>;
+/** iPhone screen (390x844 by default), optionally inside a device frame. */
+export function Phone({ c, children, dark = false, w, h }: { c: Cfg; children: ReactNode; dark?: boolean; w?: number; h?: number }) {
+  const screen = <div className={'sm-screen' + (dark ? ' dark' : '')} style={w ? { width: w, height: h } : undefined}>{children}</div>;
   if (!c.frame) return screen;
   return (
     <div className="sm-frame">

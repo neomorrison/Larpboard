@@ -13,12 +13,12 @@ export function Delta({ v, size = 13 }: { v: number; size?: number }) {
   );
 }
 
-export function ShopifyBag({ size = 22, color = '#95bf47' }: { size?: number; color?: string }) {
+export function ShopifyBag({ size = 22, color = '#95bf47', s: sColor = '#fff' }: { size?: number; color?: string; s?: string }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24">
       <path d="M5.2 7.5h13.6l1.2 13.2a1 1 0 0 1-1 1.1H5a1 1 0 0 1-1-1.1z" fill={color} />
       <path d="M8.6 9.2V6.6a3.4 3.4 0 0 1 6.8 0v2.6" fill="none" stroke={color} strokeWidth="1.8" strokeLinecap="round" />
-      <path d="M13.4 12.1c-.5-.3-1.1-.4-1.6-.4-1.2 0-1.9.7-1.9 1.5 0 1.9 3 1.6 3 3.1 0 .6-.5 1.1-1.4 1.1-.7 0-1.4-.3-1.8-.6" fill="none" stroke="#fff" strokeWidth="1.3" strokeLinecap="round" />
+      <path d="M13.4 12.1c-.5-.3-1.1-.4-1.6-.4-1.2 0-1.9.7-1.9 1.5 0 1.9 3 1.6 3 3.1 0 .6-.5 1.1-1.4 1.1-.7 0-1.4-.3-1.8-.6" fill="none" stroke={sColor} strokeWidth="1.3" strokeLinecap="round" />
     </svg>
   );
 }

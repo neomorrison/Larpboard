@@ -1,7 +1,8 @@
 import { RANGES } from '../lib/data';
 import { currencyField, timeFields, type Field, type TemplateDef } from './types';
 import { ShopifyDesktop } from './shopify/ShopifyDesktop';
-import { ShopifyMobile, WALLPAPERS } from './shopify/ShopifyMobile';
+import { ShopifyMobile } from './shopify/ShopifyMobile';
+import { WALLPAPER_OPTIONS } from '../lib/wallpapers';
 import { ShopifyLive, liveDefaults } from './shopify/ShopifyLive';
 import { shopifyDataDefaults } from './shopify/common';
 import { MetaAds, metaDefaults } from './ads/MetaAds';
@@ -141,7 +142,8 @@ Get a custom domain | Give your store a branded URL that is easy to find, trust,
       range: 'today', totalSales: 12482.2, salesChange: 34, sessions: 3120, sessionsChange: 18, orders: 187, ordersChange: 26,
       showLive: true, liveVisitors: 41, ordersBadge: 9,
       frame: false, time: '9:41', battery: 82,
-      wallpaper: 'dusk', notifCount: 6, notifAov: 64.5, notifSpread: 0.45, startOrder: 4821, minutesApart: 3, stackMore: 1,
+      wallpaper: 'liquid', wallpaperImage: '', appearance: 'dark', iconStyle: 'white', clockStyle: 'glass', carrier: 'Verizon', scrollY: 0, newestAgo: 0,
+      notifCount: 9, notifAov: 64.5, notifSpread: 0.45, startOrder: 4821, minutesApart: 3, stackMore: 0,
       notifTitle: '{store}', notifBody: 'Order #{order} for {amount} from {channel}', notifChannels: 'Online Store, Online Store, TikTok, Facebook & Instagram', lockDate: '',
     },
     fields: [
@@ -153,18 +155,26 @@ Get a custom domain | Give your store a branded URL that is easy to find, trust,
       { type: 'number', key: 'liveVisitors', label: 'Live visitors', when: (c) => c.view === 'home' && c.showLive },
       { type: 'number', key: 'ordersBadge', label: 'Orders badge', when: (c) => c.view === 'home' },
       { ...productRows, when: (c) => c.view === 'home' },
+      { type: 'section', label: 'Lock screen', when: (c) => c.view === 'notifications' },
+      { type: 'select', key: 'wallpaper', label: 'Wallpaper', when: (c) => c.view === 'notifications', options: WALLPAPER_OPTIONS },
+      { type: 'image', key: 'wallpaperImage', label: 'Custom wallpaper', hint: 'Use a screenshot of your real lock screen wallpaper. Stored in this browser only.', when: (c) => c.view === 'notifications' && c.wallpaper === 'custom' },
+      { type: 'select', key: 'appearance', label: 'Notification glass', when: (c) => c.view === 'notifications', options: [{ value: 'dark', label: 'Dark (white text)' }, { value: 'light', label: 'Light (black text)' }] },
+      { type: 'select', key: 'clockStyle', label: 'Clock', when: (c) => c.view === 'notifications', options: [{ value: 'glass', label: 'Liquid Glass' }, { value: 'solid', label: 'Solid white' }] },
+      { type: 'select', key: 'iconStyle', label: 'App icon', when: (c) => c.view === 'notifications', options: [{ value: 'white', label: 'Green bag on white' }, { value: 'green', label: 'White bag on green' }] },
+      { type: 'text', key: 'carrier', label: 'Carrier (top left)', when: (c) => c.view === 'notifications' },
+      { type: 'text', key: 'lockDate', label: 'Date (blank = from end date)', when: (c) => c.view === 'notifications' },
       { type: 'section', label: 'Notifications', when: (c) => c.view === 'notifications' },
-      { type: 'select', key: 'wallpaper', label: 'Wallpaper', when: (c) => c.view === 'notifications', options: Object.keys(WALLPAPERS).map((k) => ({ value: k, label: k[0].toUpperCase() + k.slice(1) })) },
-      { type: 'number', key: 'notifCount', label: 'Notifications (1-8)', when: (c) => c.view === 'notifications' },
+      { type: 'toggle', key: 'stackMore', label: 'Grouped stack (iOS default) instead of a list', when: (c) => c.view === 'notifications' },
+      { type: 'number', key: 'notifCount', label: 'Notifications (1-40). Scroll the phone to see them all', when: (c) => c.view === 'notifications' },
+      { type: 'number', key: 'scrollY', label: 'Start scrolled by', suffix: 'pt', when: (c) => c.view === 'notifications' && !c.stackMore },
       { type: 'number', key: 'notifAov', label: 'Average order amount', step: 0.01, when: (c) => c.view === 'notifications' },
       { type: 'range', key: 'notifSpread', label: 'Amount variation', min: 0, max: 0.9, step: 0.05, when: (c) => c.view === 'notifications' },
       { type: 'number', key: 'startOrder', label: 'Newest order number', when: (c) => c.view === 'notifications' },
+      { type: 'number', key: 'newestAgo', label: 'Newest arrived', suffix: 'min ago', when: (c) => c.view === 'notifications' },
       { type: 'number', key: 'minutesApart', label: 'Minutes between orders', when: (c) => c.view === 'notifications' },
-      { type: 'toggle', key: 'stackMore', label: 'Stacked notifications under the last one', when: (c) => c.view === 'notifications' },
       { type: 'text', key: 'notifTitle', label: 'Title template', when: (c) => c.view === 'notifications' },
       { type: 'text', key: 'notifBody', label: 'Body template', when: (c) => c.view === 'notifications' },
       { type: 'text', key: 'notifChannels', label: 'Channels (comma list, picked at random)', when: (c) => c.view === 'notifications' },
-      { type: 'text', key: 'lockDate', label: 'Lock screen date (blank = from end date)', when: (c) => c.view === 'notifications' },
       ...timeFields(RANGES).map((f) => (f.type === 'section' ? f : { ...f, when: (c: any) => c.view === 'home' || f.type === 'seed' || ('key' in f && f.key === 'endDate') })),
     ],
   },
