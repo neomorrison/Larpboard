@@ -3,10 +3,16 @@ import './ios.css';
 
 export function BellSlash({ color }: { color: string }) {
   return (
-    <svg width="13" height="14" viewBox="0 0 13 14">
-      <path d="M6.5 1.2c-2 0-3.6 1.6-3.6 3.7v2.6L1.6 9.6c-.3.5 0 1 .6 1h8.6c.6 0 .9-.5.6-1L10.1 7.5V4.9c0-2.1-1.6-3.7-3.6-3.7z" fill={color} />
-      <path d="M5 11.6a1.6 1.6 0 0 0 3 0z" fill={color} />
-      <path d="M1.4 1.4 11.6 12.6" stroke={color} strokeWidth="1.4" strokeLinecap="round" />
+    <svg width="15" height="16" viewBox="0 0 15 16">
+      <mask id={'bsm' + color.slice(1)}>
+        <rect width="15" height="16" fill="#fff" />
+        <path d="M2 1.4 13.2 14.6" stroke="#000" strokeWidth="3.6" strokeLinecap="round" />
+      </mask>
+      <g mask={`url(#bsm${color.slice(1)})`}>
+        <path d="M7.5 1.4c-2.4 0-4.2 1.9-4.2 4.3v3L1.8 11c-.3.6 0 1.2.7 1.2h10c.7 0 1-.6.7-1.2l-1.5-2.3v-3c0-2.4-1.8-4.3-4.2-4.3z" fill={color} />
+        <path d="M5.7 13.2a1.9 1.9 0 0 0 3.6 0z" fill={color} />
+      </g>
+      <path d="M2 1.4 13.2 14.6" stroke={color} strokeWidth="1.5" strokeLinecap="round" />
     </svg>
   );
 }

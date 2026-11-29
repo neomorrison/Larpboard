@@ -53,12 +53,12 @@
 .mlv-head { position: absolute; left: 16px; top: 62px; height: 44px; display: flex; align-items: center; z-index: 3; }
 .mlv-head .mlv-round.back { position: relative; }
 .mlv-title { margin-left: 13px; font-size: 16px; font-weight: 600; letter-spacing: -0.3px; }
-.mlv-legend { position: absolute; left: 22px; top: 137px; display: flex; gap: 22px; font-size: 14px; letter-spacing: -0.2px; color: #303030; z-index: 3; }
+.mlv-legend { position: absolute; left: 27px; top: 137px; display: flex; gap: 35px; font-size: 13.3px; letter-spacing: -0.2px; color: #4a4a4a; z-index: 3; }
 .mlv-legend span { display: inline-flex; align-items: center; gap: 7px; }
-.mlv-legend i { width: 9px; height: 9px; border-radius: 50%; }
-.mlv-legend i.o { background: #8F71EF; box-shadow: 0 0 0 2.5px #E3DBFC; }
-.mlv-legend i.v { background: #47A8EB; box-shadow: 0 0 0 2.5px #D6ECFB; }
-.mlv-round.tool { top: 129px; box-shadow: 0 0 0 1.5px rgba(0,0,0,.16), 0 5px 10px rgba(0,0,0,.14), inset 0 1px 0 rgba(255,255,255,.9); }
+.mlv-legend i { width: 8px; height: 8px; border-radius: 50%; }
+.mlv-legend i.o { background: #9C86F0; box-shadow: 0 0 0 2.5px #ECE6FD; }
+.mlv-legend i.v { background: #5AAEEB; box-shadow: 0 0 0 2.5px #E1F0FC; }
+.mlv-round.tool { top: 126.5px; background: #f0f0f0; box-shadow: 0 0 0 1.5px #c6c6c6, 0 3px 6px rgba(0,0,0,.16), inset 0 0 0 2px #fafafa; }
 .mlv-round.tool.s1 { left: 293px; }
 .mlv-round.tool.s2 { left: 345px; }
 .mlv-grid { position: absolute; left: 16px; right: 13px; top: 512px; display: grid; grid-template-columns: 1fr 1fr; gap: 9px 8px; z-index: 2; }
@@ -66,16 +66,16 @@
 .mlv-metric { height: 75px; padding: 14px 15px 0; }
 .mlv-ct { font-size: 16.5px; font-weight: 600; letter-spacing: -0.3px; line-height: 20px; color: #1a1a1a; text-decoration: underline dotted #8a8a8a; text-decoration-thickness: 1.5px; text-underline-offset: 3.5px; width: max-content; }
 .mlv-val { font-size: 16px; font-weight: 600; margin-top: 5px; letter-spacing: -0.2px; font-variant-numeric: tabular-nums; }
-.mlv-behavior { position: absolute; left: 16px; right: 13px; top: 680px; height: 220px; padding: 17px 15px 0; z-index: 2; }
+.mlv-behavior { position: absolute; left: 16px; right: 13px; top: 680px; height: 220px; padding: 13px 15px 0; z-index: 2; }
 .mlv-bcols { display: grid; grid-template-columns: 123px 122px 1fr; margin-top: 9px; }
 .mlv-bcols > div { position: relative; height: 120px; padding-left: 11px; }
 .mlv-bcols > div:first-child { padding-left: 0; }
 .mlv-bcols > div + div::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: #ebebeb; }
-.mlv-blabel { font-size: 13.5px; color: #303030; letter-spacing: -0.1px; }
+.mlv-blabel { font-size: 12.5px; color: #4a4a4a; letter-spacing: -0.1px; }
 .mlv-bval { font-size: 15px; font-weight: 550; color: #1a1a1a; margin-top: 2px; font-variant-numeric: tabular-nums; }
 .mlv-fade { position: absolute; left: 0; right: 0; bottom: 0; height: 150px; background: linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,.85) 45%, #fff 75%); z-index: 3; }
-.mlv-tabs { position: absolute; left: 24px; right: 21px; top: 791px; height: 56px; display: flex; align-items: center; justify-content: space-between; z-index: 4; }
-.mlv-tabcircle { width: 56px; height: 56px; border-radius: 50%; background: rgba(255,255,255,.92); display: grid; place-items: center; color: #303030; box-shadow: 0 0 0 0.75px rgba(0,0,0,.06), 0 6px 20px rgba(0,0,0,.10); }
+.mlv-tabs { position: absolute; left: 24px; right: 21px; top: 788.5px; height: 56px; display: flex; align-items: center; justify-content: space-between; z-index: 4; }
+.mlv-tabcircle { width: 56px; height: 56px; border-radius: 50%; background: rgba(255,255,255,.92); display: grid; place-items: center; color: #303030; box-shadow: 0 0 0 0.75px rgba(0,0,0,.06), 0 8px 26px rgba(0,0,0,.12); }
 .mlv-pill { width: 222px; height: 56px; border-radius: 28px; background: rgba(255,255,255,.92); display: flex; align-items: center; justify-content: space-around; padding: 0 6px; color: #303030; box-shadow: 0 0 0 0.75px rgba(0,0,0,.06), 0 6px 20px rgba(0,0,0,.10); }
 .mlv-pill span { width: 50px; height: 44px; border-radius: 22px; display: grid; place-items: center; }
 .mlv-pill span.on { background: #ebebeb; }

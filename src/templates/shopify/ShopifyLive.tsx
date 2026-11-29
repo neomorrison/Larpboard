@@ -230,15 +230,15 @@ function Mobile({ c }: { c: Cfg }) {
         </div>
         <IOSStatusBar left={c.time} dark battery={toNum(c.battery, 80)} silent={!!c.silent} />
         <div className="mlv-head">
-          <span className="mlv-round back"><ChevronLeft size={22} strokeWidth={2.2} /></span>
+          <span className="mlv-round back"><ChevronLeft size={26} strokeWidth={2.6} /></span>
           <span className="mlv-title">Live View</span>
         </div>
         <div className="mlv-legend">
           <span><i className="o" />Orders</span>
           <span><i className="v" />Visitors right now</span>
         </div>
-        <span className="mlv-round tool s1"><Search size={20} strokeWidth={2.3} /></span>
-        <span className="mlv-round tool s2"><Map size={18} strokeWidth={2.3} /></span>
+        <span className="mlv-round tool s1"><Search size={20} strokeWidth={2.6} /></span>
+        <span className="mlv-round tool s2"><Map size={18} strokeWidth={2.6} /></span>
         <div className="mlv-grid">
           <MCard label="Visitors right now" value={num(snap.visitors)} />
           <MCard label="Total sales" value={money(sales, c.currency, sales % 1 ? 2 : 0)} />
@@ -263,7 +263,7 @@ function Mobile({ c }: { c: Cfg }) {
             <span className="on"><TabHome /></span>
             <span><Inbox size={22} strokeWidth={1.8} /></span>
             <span><Tag size={21} strokeWidth={1.8} /></span>
-            <span><Menu size={23} strokeWidth={1.8} /></span>
+            <span><Menu size={24} strokeWidth={2.1} /></span>
           </div>
           <span className="mlv-tabcircle"><SidekickFace /></span>
         </div>

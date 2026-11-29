@@ -55,16 +55,16 @@ function Cloud() {
 
 function Flashlight() {
   return (
-    <svg width="16" height="26" viewBox="0 0 16 26">
-      <path d="M2 1.5h12v3.2c0 1.2-.5 2.4-1.4 3.3l-.9.9v15a1.6 1.6 0 0 1-1.6 1.6H5.9a1.6 1.6 0 0 1-1.6-1.6v-15l-.9-.9A4.6 4.6 0 0 1 2 4.7z" fill="#fff" />
-      <rect x="6.6" y="12" width="2.8" height="4.6" rx="1.4" fill="#000" fillOpacity="0.45" />
+    <svg width="16" height="31" viewBox="0 0 16 31">
+      <path d="M1.5 1.6c0-.6.5-1.1 1.1-1.1h10.8c.6 0 1.1.5 1.1 1.1v3.6c0 1.1-.4 2.1-1.1 2.9l-1.3 1.5v18.6a2.3 2.3 0 0 1-2.3 2.3H6.2a2.3 2.3 0 0 1-2.3-2.3V9.6L2.6 8.1a4.4 4.4 0 0 1-1.1-2.9z" fill="#fff" />
+      <rect x="6.5" y="13" width="3" height="5.6" rx="1.5" fill="#000" fillOpacity="0.5" />
     </svg>
   );
 }
 
 function CameraGlyph() {
   return (
-    <svg width="27" height="21" viewBox="0 0 27 21">
+    <svg width="30" height="23" viewBox="0 0 27 21">
       <path d="M9.4 1.2h8.2c.7 0 1.3.4 1.6 1l1 1.9h3.4A2.9 2.9 0 0 1 26.5 7v10.6a2.9 2.9 0 0 1-2.9 2.9H3.4A2.9 2.9 0 0 1 .5 17.6V7a2.9 2.9 0 0 1 2.9-2.9h3.4l1-1.9c.3-.6.9-1 1.6-1z" fill="#fff" />
       <circle cx="13.5" cy="11.9" r="4.9" fill="#000" fillOpacity="0.5" />
       <circle cx="13.5" cy="11.9" r="3.3" fill="#fff" />
@@ -174,7 +174,13 @@ export function LockScreen({ c }: { c: Cfg }) {
       <IOSStatusBar left={c.carrier} battery={toNum(c.battery, 80)} silent={!!c.silent} island={!!c.island} />
       {c.showLock && <div className="lk-lock"><LockGlyph /></div>}
       <div className="lk-date">{date}</div>
-      <div className={'lk-clock' + (c.clockStyle === 'solid' ? ' solid' : '')} data-t={c.time}>{c.time}</div>
+      {(['', ' hl'] as const).map((layer) => (
+        <div key={layer} className={'lk-clock' + layer + (c.clockStyle === 'solid' ? ' solid' : '')} aria-hidden={layer ? true : undefined}>
+          {String(c.time).split(':').map((part, i) => (
+            <span key={i}>{i > 0 && <span className="lk-colon">:</span>}{part}</span>
+          ))}
+        </div>
+      ))}
 
       <div className="lk-view" style={{ top: VIEW_TOP, bottom: VIEW_BOTTOM }}>
         <div ref={listRef} className="lk-list" style={{ transform: `translateY(${restTop - s}px)` }}>
@@ -217,8 +223,8 @@ export function LockScreen({ c }: { c: Cfg }) {
           <div>{c.weatherHL}</div>
         </div>
       )}
-      <Glass blur={wp?.blur} x={46} y={766} dark className="lk-btn left"><Flashlight /></Glass>
-      <Glass blur={wp?.blur} x={LOCK_W - 102} y={766} dark className="lk-btn right"><CameraGlyph /></Glass>
+      <Glass blur={wp?.blur} x={45} y={765} dark className="lk-btn left"><Flashlight /></Glass>
+      <Glass blur={wp?.blur} x={LOCK_W - 103} y={765} dark className="lk-btn right"><CameraGlyph /></Glass>
       <div className="lk-home" />
     </div>
   );
