@@ -26,7 +26,11 @@ function store(k: string, v: unknown) {
 interface Preset { id: string; name: string; tid: string; cfg: Cfg }
 
 export default function App() {
-  const [tid, setTid] = useState<string>(() => load('tid', TEMPLATES[0].id));
+  // ?t=<template-id> opens a template directly (used by README links)
+  const [tid, setTid] = useState<string>(() => {
+    const q = new URLSearchParams(window.location.search).get('t');
+    return q && TEMPLATES.some((t) => t.id === q) ? q : load('tid', TEMPLATES[0].id);
+  });
   const [configs, setConfigs] = useState<Record<string, Cfg>>(() => load('configs', {}));
   const [presets, setPresets] = useState<Preset[]>(() => load('presets', []));
   const [fit, setFit] = useState(true);
